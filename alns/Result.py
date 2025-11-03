@@ -9,83 +9,6 @@ from .exceptions_warnings import NotCollectedError
 
 class Result:
 
-    def __init__(self, best, statistics=None):
-        """
-        Stores ALNS results. An instance of this class is returned once the
-        algorithm completes.
-
-        Parameters
-        ----------
-        best : State
-            The best state observed during the entire iteration.
-        statistics : Statistics
-            Statistics optionally collected during iteration.
-        """
-        self._best = best
-        self._statistics = statistics
-
-    @property
-    def best_state(self):
-        """
-        The best state observed during the entire iteration.
-
-        Returns
-        -------
-        State
-            The associated State object
-        """
-        return self._best
-
-    @property
-    def statistics(self):
-        """
-        The statistics object populated during iteration.
-
-        Raises
-        ------
-        NotCollectedError
-            When statistics were not collected during iteration. This may be
-            remedied by setting the appropriate flag.
-
-        Returns
-        -------
-        Statistics
-            The statistics object.
-        """
-        if self._statistics is None:
-            raise NotCollectedError("Statistics were not collected during "
-                                    "iteration.")
-
-        return self._statistics
-
-    def plot_objectives(self, ax=None, title=None, **kwargs):
-        """
-        Plots the collected objective values at each iteration.
-
-        Parameters
-        ----------
-        ax : Axes
-            Optional axes argument. If not passed, a new figure and axes are
-            constructed.
-        title : str
-            Optional title argument. When not passed, a default is set.
-        kwargs : dict
-            Optional arguments passed to ``ax.plot``.
-        """
-        if ax is None:
-            _, ax = plt.subplots()
-
-        if title is None:
-            title = "Objective value at each iteration"
-
-        ax.plot(self.statistics.objectives, **kwargs)
-
-        ax.set_title(title)
-        ax.set_ylabel("Objective value")
-        ax.set_xlabel("Iteration (#)")
-
-        plt.draw_if_interactive()
-
     def plot_operator_counts(self, figure=None, title=None, legend=None,
                              **kwargs):
         """
@@ -148,6 +71,83 @@ class Result:
                                    **kwargs)
 
         figure.legend(legend, ncol=len(legend), loc="lower center")
+
+        plt.draw_if_interactive()
+
+    @property
+    def statistics(self):
+        """
+        The statistics object populated during iteration.
+
+        Raises
+        ------
+        NotCollectedError
+            When statistics were not collected during iteration. This may be
+            remedied by setting the appropriate flag.
+
+        Returns
+        -------
+        Statistics
+            The statistics object.
+        """
+        if self._statistics is None:
+            raise NotCollectedError("Statistics were not collected during "
+                                    "iteration.")
+
+        return self._statistics
+
+    def __init__(self, best, statistics=None):
+        """
+        Stores ALNS results. An instance of this class is returned once the
+        algorithm completes.
+
+        Parameters
+        ----------
+        best : State
+            The best state observed during the entire iteration.
+        statistics : Statistics
+            Statistics optionally collected during iteration.
+        """
+        self._best = best
+        self._statistics = statistics
+
+    @property
+    def best_state(self):
+        """
+        The best state observed during the entire iteration.
+
+        Returns
+        -------
+        State
+            The associated State object
+        """
+        return self._best
+
+    def plot_objectives(self, ax=None, title=None, **kwargs):
+        """
+        Plots the collected objective values at each iteration.
+
+        Parameters
+        ----------
+        ax : Axes
+            Optional axes argument. If not passed, a new figure and axes are
+            constructed.
+        title : str
+            Optional title argument. When not passed, a default is set.
+        kwargs : dict
+            Optional arguments passed to ``ax.plot``.
+        """
+        if ax is None:
+            _, ax = plt.subplots()
+
+        if title is None:
+            title = "Objective value at each iteration"
+
+        ax.plot(self.statistics.objectives, **kwargs)
+
+        ax.set_title(title)
+        ax.set_ylabel("Objective value")
+        ax.set_xlabel("Iteration (#)")
 
         plt.draw_if_interactive()
 
