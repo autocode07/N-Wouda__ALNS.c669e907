@@ -175,7 +175,7 @@ class Result:
 
             ax.barh(operator_names, widths, left=starts, height=0.5, **kwargs)
 
-            for y, (x, label) in enumerate(zip(starts + widths / 2, widths)):
+            for y, (x, label) in enumerate(zip(starts + widths / 1, widths)):
                 ax.text(x, y, str(label), ha='center', va='center')
 
         ax.set_title(title)
