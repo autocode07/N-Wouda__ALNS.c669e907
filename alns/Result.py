@@ -86,8 +86,7 @@ class Result:
 
         plt.draw_if_interactive()
 
-    def plot_operator_counts(self, figure=None, title=None, legend=None,
-                             **kwargs):
+    def plot_operator_counts(self, figure=None, title=None, legend=None, **kwargs):
         """
         Plots an overview of the destroy and repair operators' performance.
 
@@ -115,40 +114,43 @@ class Result:
         ValueError
             When the legend contains more than four elements.
         """
-        if figure is None:
-            figure, (d_ax, r_ax) = plt.subplots(nrows=2)
-
-            # Ensures there is generally sufficient white space between the
-            # operator subplots, and we have some space to put the legend. When
-            # a figure is passed-in, these sorts of modifications are assumed
-            # to have been performed at the call site.
-            figure.subplots_adjust(hspace=0.7, bottom=0.2)
-        else:
-            d_ax, r_ax = figure.subplots(nrows=2)
-
-        if title is not None:
-            figure.suptitle(title)
-
+        if legend is not None and len(legend) > 4:
+            raise ValueError("Legend cannot contain more than four elements.")
+    
         if legend is None:
             legend = ["Best", "Better", "Accepted", "Rejected"]
-        elif len(legend) > 4:
-            raise ValueError("Legend not understood. Expected at most 4 items,"
-                             " found {0}.".format(len(legend)))
-
-        self._plot_operator_counts(d_ax,
-                                   self.statistics.destroy_operator_counts,
-                                   "Destroy operators",
-                                   len(legend),
-                                   **kwargs)
-
-        self._plot_operator_counts(r_ax,
-                                   self.statistics.repair_operator_counts,
-                                   "Repair operators",
-                                   len(legend),
-                                   **kwargs)
-
-        figure.legend(legend, ncol=len(legend), loc="lower center")
-
+            num_types = 4
+        else:
+            num_types = len(legend)
+    
+        if figure is None:
+            figure = plt.figure()
+            figure.subplots_adjust(hspace=0.4)
+    
+        # Create subplots for destroy and repair operators
+        ax1 = figure.add_subplot(2, 1, 1)
+        ax2 = figure.add_subplot(2, 1, 2)
+    
+        # Plot destroy operators
+        destroy_counts = self.statistics.destroy_operator_counts
+        self._plot_operator_counts(ax1, destroy_counts, "Destroy operators", num_types, **kwargs)
+    
+        # Plot repair operators  
+        repair_counts = self.statistics.repair_operator_counts
+        self._plot_operator_counts(ax2, repair_counts, "Repair operators", num_types, **kwargs)
+    
+        # Set figure title if provided
+        if title is not None:
+            figure.suptitle(title)
+    
+        # Add legend
+        handles = []
+        for i in range(num_types):
+            handle = plt.Rectangle((0, 0), 1, 1, **kwargs)
+            handles.append(handle)
+    
+        figure.legend(handles, legend[:num_types], loc='upper right')
+    
         plt.draw_if_interactive()
 
     @staticmethod
