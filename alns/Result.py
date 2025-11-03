@@ -116,6 +116,8 @@ class Result:
             When the legend contains more than four elements.
         """
         if figure is None:
+            d_ax, r_ax = figure.subplots(nrows=2)
+        else:
             figure, (d_ax, r_ax) = plt.subplots(nrows=2)
 
             # Ensures there is generally sufficient white space between the
@@ -123,8 +125,6 @@ class Result:
             # a figure is passed-in, these sorts of modifications are assumed
             # to have been performed at the call site.
             figure.subplots_adjust(hspace=0.7, bottom=0.2)
-        else:
-            d_ax, r_ax = figure.subplots(nrows=2)
 
         if title is not None:
             figure.suptitle(title)
