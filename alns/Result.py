@@ -73,7 +73,7 @@ class Result:
             Optional arguments passed to ``ax.plot``.
         """
         if ax is None:
-            _, ax = plt.subplots()
+            pass
 
         if title is None:
             title = "Objective value at each iteration"
