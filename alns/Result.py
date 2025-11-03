@@ -169,15 +169,6 @@ class Result:
 
         ax.set_xlim(right=cumulative_counts[:, -1].max())
 
-        for idx in range(num_types):
-            widths = operator_counts[:, idx]
-            starts = cumulative_counts[:, idx] - widths
-
-            ax.barh(operator_names, widths, left=starts, height=0.5, **kwargs)
-
-            for y, (x, label) in enumerate(zip(starts + widths / 2, widths)):
-                ax.text(x, y, str(label), ha='center', va='center')
-
         ax.set_title(title)
         ax.set_xlabel("Iterations where operator resulted in this outcome (#)")
         ax.set_ylabel("Operator")
